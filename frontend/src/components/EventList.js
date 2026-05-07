@@ -5,7 +5,7 @@ function EventList({ onSelectEvent }) {
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/events")
+    fetch(`http://${window.location.hostname}:8080/api/events`)
       .then((res) => res.json())
       .then((data) => setEvents(data))
       .catch((err) => console.log(err));

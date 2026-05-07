@@ -12,7 +12,7 @@ function Home() {
 
   useEffect(() => {
     const fetchInfo = () => {
-      fetch("http://localhost:8080/api/info")
+      fetch(`http://${window.location.hostname}:8080/api/info`)
         .then(res => res.json())
         .then(data => setServerInfo(data.instanceId))
         .catch(() => setServerInfo("Offline"));
